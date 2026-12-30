@@ -23,11 +23,14 @@ def test_arbitrary_interactions(size):
         assert set(minimize(original, must_keep.issubset)) == must_keep
 
 
-def test_all_nonmonotone_predicates_on_three_items():
-    original = ("a", "b", "c")
-    optional = [c for n in (1, 2) for c in itertools.combinations(original, n)]
+def test_every_possible_failure_pattern_on_four_items():
+    # The empty run passes and the full run fails. That leaves 14 outcomes
+    # to vary freely, including cases where one test undoes another.
+    original = ("a", "b", "c", "d")
+    optional = [c for n in range(1, 4) for c in itertools.combinations(original, n)]
     for bits in itertools.product([False, True], repeat=len(optional)):
         failures = {original} | {s for s, yes in zip(optional, bits, strict=True) if yes}
         chosen = minimize(original, failures.__contains__)
         assert chosen in failures
+        assert chosen == tuple(node for node in original if node in chosen)
         assert all(chosen[:i] + chosen[i + 1 :] not in failures for i in range(len(chosen)))
