@@ -86,3 +86,10 @@ uv run pytest
 
 The regular test run excludes the intentionally failing example. Integration
 tests launch it in subprocesses and check the replay's exit code.
+
+I also [checked the reducer](tests/test_reduce.py) against every failure pattern
+for four earlier tests. There are 16 ordered subsets if you keep the original
+order. The empty one passes and the full one fails, leaving 14 free outcomes.
+That's 16,384 ways to decide which runs fail, including cases where a cleanup
+test hides the bug. Each time I check that the result still fails and that
+deleting any one item stops it from failing.
