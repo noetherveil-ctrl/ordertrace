@@ -1,0 +1,47 @@
+{
+  "target": "examples/test_fares.py::test_minimum_fare",
+  "failure": {
+    "node": "examples/test_fares.py::test_minimum_fare",
+    "phase": "call",
+    "exception": "builtins.AssertionError",
+    "file": "examples/test_fares.py",
+    "line": 36
+  },
+  "original": [
+    "examples/test_fares.py::test_central_zone[0]",
+    "examples/test_fares.py::test_central_zone[1]",
+    "examples/test_fares.py::test_central_zone[2]",
+    "examples/test_fares.py::test_central_zone[3]",
+    "examples/test_fares.py::test_student_discount",
+    "examples/test_fares.py::test_route_name",
+    "examples/test_fares.py::test_off_peak_discount",
+    "examples/test_fares.py::test_receipt"
+  ],
+  "kept": [
+    "examples/test_fares.py::test_student_discount",
+    "examples/test_fares.py::test_off_peak_discount"
+  ],
+  "deletions": [
+    {
+      "removed": "examples/test_fares.py::test_student_discount",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "removed": "examples/test_fares.py::test_off_peak_discount",
+      "passed": true,
+      "failures": []
+    }
+  ],
+  "processes": 32,
+  "repeat": 2,
+  "replay": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "examples/test_fares.py::test_student_discount",
+    "examples/test_fares.py::test_off_peak_discount",
+    "examples/test_fares.py::test_minimum_fare"
+  ]
+}
